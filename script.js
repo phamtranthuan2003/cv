@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCounters();
   initScrollEffects();
   initRevealAndBars();
-  initCardTabsAndCLI();
+  initCardTabsAndCases();
   initSkillFilter();
   initExperienceToggles();
   initCopyToasts();
@@ -349,87 +349,86 @@ function initRevealAndBars() {
   skillCards.forEach((card) => barObserver.observe(card));
 }
 
-/* ---------- 8. Hero Card Tabs & Interactive SysAdmin CLI ---------- */
-function initCardTabsAndCLI() {
+/* ---------- 8. Hero Card Tabs & Work Cases ---------- */
+function initCardTabsAndCases() {
   const tabs = document.querySelectorAll(".card-tab");
   const panes = {
     overview: document.getElementById("pane-overview"),
-    cli: document.getElementById("pane-cli")
+    cases: document.getElementById("pane-cases")
   };
-  const openCliBtn = document.getElementById("openTerminalFocusBtn");
-  const cliInput = document.getElementById("cliInput");
-  const cliForm = document.getElementById("cliForm");
-  const cliOutput = document.getElementById("cliOutput");
-  const quickCmds = document.querySelectorAll(".cmd-pill");
+  const caseButtons = document.querySelectorAll(".case-selector");
+  const caseTitle = document.getElementById("caseTitle");
+  const caseProblem = document.getElementById("caseProblem");
+  const caseSolution = document.getElementById("caseSolution");
+  const caseOutcome = document.getElementById("caseOutcome");
 
   function switchTab(name) {
-    tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+    tabs.forEach((tab) => {
+      const active = tab.dataset.tab === name;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
     Object.entries(panes).forEach(([key, pane]) => {
       pane?.classList.toggle("active", key === name);
+      pane?.setAttribute("aria-hidden", String(key !== name));
     });
   }
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    tab.addEventListener("keydown", (event) => {
+      const currentIndex = Array.from(tabs).indexOf(tab);
+      let nextIndex;
+
+      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      else return;
+
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      switchTab(tabs[nextIndex].dataset.tab);
+    });
   });
 
-  openCliBtn?.addEventListener("click", () => {
-    switchTab("cli");
-    document.getElementById("heroCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    setTimeout(() => cliInput?.focus(), 350);
-  });
-
-  const commandMap = {
-    help: "Lệnh hỗ trợ: whoami | infra | skills | projects | goal | contact | clear",
-    whoami: "Phạm Trần Thuận — IT Support @ Tập đoàn Everland | Nền tảng Backend Dev (Vivas).",
-    infra: "Hạ tầng: Quy hoạch IP tĩnh, kết nối site-to-site, NAS & phân quyền ổ dùng chung, Switch, Access Point Wi-Fi, Windows/Linux, USB cài đặt/cứu hộ.",
-    skills: "Kỹ năng: Helpdesk, Quản lý & mua sắm thiết bị, Oracle/MySQL/SQL, PHP, XAMPP, Java/Spring Boot, C#/ASP.NET, REST API, Git, Postman.",
-    projects: "Dự án: (1) Hệ thống SMS Marketing (SMSMKT) tại Vivas; cùng 3 hệ thống nội bộ tại Everland: (2) Hệ thống IT Ticket, (3) Hệ thống Nghỉ phép/OT, (4) Hệ thống Quản lý kho IT.",
-    goal: "Mục tiêu: Nâng cao khả năng phân tích, giải quyết sự cố, chủ động trau dồi kiến thức để phát triển lên các vị trí cao hơn trong lĩnh vực hạ tầng và quản trị hệ thống.",
-    contact: "Hà Nội | SĐT: 0862 592 507 | Email: phamtranthuan2003@gmail.com | GitHub: github.com/phamtranthuan2003"
+  const workCases = {
+    helpdesk: {
+      title: "Khôi phục dịch vụ cho người dùng",
+      problem: "Máy tính, máy in hoặc quyền truy cập ổ dùng chung gặp sự cố.",
+      solution: "Kiểm tra thiết bị, phần mềm, mạng và quyền NAS; xử lý theo nguyên nhân rồi hướng dẫn người dùng.",
+      outcome: "Khôi phục khả năng làm việc và ghi lại hướng dẫn để người dùng dễ thao tác lần sau."
+    },
+    network: {
+      title: "Xử lý sự cố mạng & NAS",
+      problem: "Kết nối mạng không ổn định hoặc người dùng không truy cập được ổ dùng chung.",
+      solution: "Kiểm tra IP tĩnh, switch, Wi-Fi AP, kết nối site-to-site và phân quyền trên NAS.",
+      outcome: "Khoanh vùng lỗi theo từng lớp và khôi phục quyền truy cập phù hợp."
+    },
+    software: {
+      title: "Số hóa quy trình nội bộ",
+      problem: "Các quy trình IT Ticket, nghỉ phép/OT và quản lý kho cần được số hóa.",
+      solution: "Phối hợp IT và HCNS; trực tiếp lập trình bằng PHP trên XAMPP, triển khai máy chủ, kiểm thử và sửa lỗi.",
+      outcome: "Xây dựng ba hệ thống nội bộ phục vụ tiếp nhận yêu cầu, nghỉ phép/OT và quản lý thiết bị."
+    }
   };
 
-  function appendLine(text, cls = "") {
-    if (!cliOutput) return;
-    const div = document.createElement("div");
-    div.className = `cli-line ${cls}`;
-    div.textContent = text;
-    cliOutput.appendChild(div);
-    cliOutput.scrollTop = cliOutput.scrollHeight;
-  }
+  caseButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const workCase = workCases[button.dataset.case];
+      if (!workCase || !caseTitle || !caseProblem || !caseSolution || !caseOutcome) return;
 
-  function runCommand(raw) {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-
-    if (cmd === "clear") {
-      if (cliOutput) cliOutput.innerHTML = "";
-      appendLine("Terminal đã được làm sạch. Nhập 'help' để xem danh sách lệnh.", "info");
-      return;
-    }
-
-    const cmdLine = document.createElement("div");
-    cmdLine.className = "cli-line";
-    cmdLine.innerHTML = `<span class="prompt">$</span> ${escapeHtml(cmd)}`;
-    cliOutput?.appendChild(cmdLine);
-
-    if (commandMap[cmd]) {
-      appendLine(commandMap[cmd], "success");
-    } else {
-      appendLine(`Không tìm thấy lệnh '${cmd}'. Nhập 'help' để xem gợi ý.`, "info");
-    }
-    if (cliOutput) cliOutput.scrollTop = cliOutput.scrollHeight;
-  }
-
-  cliForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!cliInput) return;
-    runCommand(cliInput.value);
-    cliInput.value = "";
-  });
-
-  quickCmds.forEach((btn) => {
-    btn.addEventListener("click", () => runCommand(btn.dataset.cmd || ""));
+      caseButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      caseTitle.textContent = workCase.title;
+      caseProblem.textContent = workCase.problem;
+      caseSolution.textContent = workCase.solution;
+      caseOutcome.textContent = workCase.outcome;
+    });
   });
 }
 

@@ -158,35 +158,35 @@
               <span>Khám phá kinh nghiệm</span>
               <i class="fa-solid fa-arrow-down"></i>
             </a>
-            <button class="btn-outline" id="openTerminalFocusBtn">
-              <i class="fa-solid fa-terminal"></i>
-              <span>Thử CLI tương tác</span>
-            </button>
+            <a href="#projects" class="btn-outline">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>Xem dự án tiêu biểu</span>
+            </a>
           </div>
         </div>
 
-        <!-- Right Hero Card: 3D Tilt + Interactive SysAdmin Terminal -->
+        <!-- Right Hero Card: Profile & Interactive Work Cases -->
         <div class="hero-visual reveal" data-delay="150">
-          <div class="profile-terminal-card spotlight-card tilt-card neon-border-card" id="heroCard">
+          <div class="profile-showcase-card spotlight-card tilt-card neon-border-card" id="heroCard">
             <div class="scanline-overlay" aria-hidden="true"></div>
-            <div class="terminal-topbar">
+            <div class="showcase-topbar">
               <div class="window-dots">
                 <span class="dot red"></span>
                 <span class="dot yellow"></span>
                 <span class="dot green"></span>
               </div>
-              <span class="terminal-title mono">
+              <span class="showcase-title mono">
                 <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                thuan@infra-node:~
+                IT SUPPORT / CASEBOOK
               </span>
-              <div class="card-tabs">
-                <button class="card-tab active" data-tab="overview">Hồ sơ</button>
-                <button class="card-tab" data-tab="cli">CLI</button>
+              <div class="card-tabs" role="tablist" aria-label="Nội dung hồ sơ">
+                <button class="card-tab active" id="overviewTab" role="tab" aria-selected="true" aria-controls="pane-overview" tabindex="0" data-tab="overview">Hồ sơ</button>
+                <button class="card-tab" id="casesTab" role="tab" aria-selected="false" aria-controls="pane-cases" tabindex="-1" data-tab="cases">Tình huống</button>
               </div>
             </div>
 
             <!-- Tab 1: Profile Snapshot -->
-            <div class="card-tab-pane active" id="pane-overview">
+            <div class="card-tab-pane active" id="pane-overview" role="tabpanel" aria-labelledby="overviewTab" aria-hidden="false" tabindex="0">
               <div class="sys-header">
                 <div class="avatar-ring">
                   <div class="avatar-monogram">PTT</div>
@@ -239,28 +239,37 @@
               </div>
             </div>
 
-            <!-- Tab 2: Interactive SysAdmin CLI -->
-            <div class="card-tab-pane" id="pane-cli">
-              <div class="cli-output mono" id="cliOutput">
-                <div class="cli-line info">IT Support Interactive Shell v2.6 — Nhập lệnh hoặc chọn gợi ý bên dưới.</div>
-                <div class="cli-line"><span class="prompt">$</span> whoami</div>
-                <div class="cli-line success">Phạm Trần Thuận — IT Support (Tập đoàn Everland)</div>
+            <!-- Tab 2: Real Work Cases -->
+            <div class="card-tab-pane" id="pane-cases" role="tabpanel" aria-labelledby="casesTab" aria-hidden="true" tabindex="0">
+              <div class="case-intro">
+                <span class="case-eyebrow mono"><i class="fa-solid fa-compass"></i> TÌNH HUỐNG THỰC TẾ</span>
+                <h3 id="caseTitle">Khôi phục dịch vụ cho người dùng</h3>
               </div>
-              <div class="cli-quick-cmds">
-                <button class="cmd-pill" data-cmd="infra">infra</button>
-                <button class="cmd-pill" data-cmd="skills">skills</button>
-                <button class="cmd-pill" data-cmd="projects">projects</button>
-                <button class="cmd-pill" data-cmd="goal">goal</button>
-                <button class="cmd-pill" data-cmd="contact">contact</button>
-                <button class="cmd-pill" data-cmd="clear">clear</button>
-              </div>
-              <form class="cli-input-row" id="cliForm">
-                <span class="prompt mono">$</span>
-                <input type="text" id="cliInput" class="mono" placeholder="Nhập lệnh (vd: help, infra, skills)..." autocomplete="off" />
-                <button type="submit" class="cli-send" aria-label="Chạy lệnh">
-                  <i class="fa-solid fa-paper-plane"></i>
+              <div class="case-selectors" role="group" aria-label="Chọn tình huống công việc">
+                <button class="case-selector active" type="button" data-case="helpdesk" aria-pressed="true">
+                  <i class="fa-solid fa-headset"></i><span>Helpdesk</span>
                 </button>
-              </form>
+                <button class="case-selector" type="button" data-case="network" aria-pressed="false">
+                  <i class="fa-solid fa-network-wired"></i><span>Mạng &amp; NAS</span>
+                </button>
+                <button class="case-selector" type="button" data-case="software" aria-pressed="false">
+                  <i class="fa-solid fa-code"></i><span>Phần mềm</span>
+                </button>
+              </div>
+              <div class="case-details" id="caseDetails" aria-live="polite">
+                <div class="case-fact">
+                  <span class="case-fact-label mono">VẤN ĐỀ</span>
+                  <p id="caseProblem">Máy tính, máy in hoặc quyền truy cập ổ dùng chung gặp sự cố.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label mono">CÁCH XỬ LÝ</span>
+                  <p id="caseSolution">Kiểm tra thiết bị, phần mềm, mạng và quyền NAS; xử lý theo nguyên nhân rồi hướng dẫn người dùng.</p>
+                </div>
+                <div class="case-fact">
+                  <span class="case-fact-label mono">KẾT QUẢ</span>
+                  <p id="caseOutcome">Khôi phục khả năng làm việc và ghi lại hướng dẫn để người dùng dễ thao tác lần sau.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
