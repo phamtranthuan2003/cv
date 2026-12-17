@@ -237,8 +237,8 @@ function initTypingEffect() {
 
   const roles = [
     "IT Support @ Tập đoàn Everland",
-    "Định hướng System Admin",
     "Quản trị NAS & Kết nối Site-to-Site",
+    "Hạ tầng Mạng & Quản trị Hệ thống",
     "Phát triển Phần mềm Nội bộ & Backend"
   ];
 
@@ -381,11 +381,11 @@ function initCardTabsAndCLI() {
 
   const commandMap = {
     help: "Lệnh hỗ trợ: whoami | infra | skills | projects | goal | contact | clear",
-    whoami: "Phạm Trần Thuận — IT Support @ Tập đoàn Everland | Nền tảng Backend Dev (Vivas) | Định hướng System Admin.",
+    whoami: "Phạm Trần Thuận — IT Support @ Tập đoàn Everland | Nền tảng Backend Dev (Vivas).",
     infra: "Hạ tầng: Quy hoạch IP tĩnh, kết nối site-to-site, NAS & phân quyền ổ dùng chung, Switch, Access Point Wi-Fi, Windows/Linux, USB cài đặt/cứu hộ.",
     skills: "Kỹ năng: Helpdesk, Quản lý & mua sắm thiết bị, Oracle/MySQL/SQL, Java/Spring Boot, C#/ASP.NET, REST API, Git, Postman.",
     projects: "Dự án: (1) Hệ thống SMS Marketing (SMSMKT) tại Vivas; (2) Hệ thống nội bộ IT Ticket, Nghỉ phép/OT & Quản lý kho IT tại Everland.",
-    goal: "Mục tiêu: Phát triển chuyên sâu về phân tích, xử lý sự cố và quản trị hạ tầng để tiến tới vị trí System Admin.",
+    goal: "Mục tiêu: Nâng cao khả năng phân tích, giải quyết sự cố, chủ động trau dồi kiến thức để phát triển lên các vị trí cao hơn trong lĩnh vực hạ tầng và quản trị hệ thống.",
     contact: "Hà Nội | SĐT: 0862 592 507 | Email: phamtranthuan2003@gmail.com | GitHub: github.com/phamtranthuan2003"
   };
 

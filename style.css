@@ -948,7 +948,7 @@ button {
 /* ---------- About Bento ---------- */
 .bento-about {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
@@ -2213,7 +2213,7 @@ body.turbo-fx .timeline-marker.current::after {
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 0;
   }
 
   * {
@@ -2228,6 +2228,7 @@ body.turbo-fx .timeline-marker.current::after {
     color: #111827 !important;
     font-size: 10.5pt;
     line-height: 1.45;
+    padding: 12mm;
   }
 
   #networkCanvas,
