@@ -280,7 +280,7 @@ function initScrollEffects() {
   const timelineProgress = document.getElementById("timelineProgress");
   const timelineWrapper = document.querySelector(".timeline-wrapper");
   const navLinks = document.querySelectorAll(".nav-link");
-  const sections = document.querySelectorAll("main .section[id]");
+  const sections = document.querySelectorAll("main .section[id], main #education");
 
   function onScroll() {
     const scrollTop = window.scrollY;
@@ -383,8 +383,8 @@ function initCardTabsAndCLI() {
     help: "Lệnh hỗ trợ: whoami | infra | skills | projects | goal | contact | clear",
     whoami: "Phạm Trần Thuận — IT Support @ Tập đoàn Everland | Nền tảng Backend Dev (Vivas).",
     infra: "Hạ tầng: Quy hoạch IP tĩnh, kết nối site-to-site, NAS & phân quyền ổ dùng chung, Switch, Access Point Wi-Fi, Windows/Linux, USB cài đặt/cứu hộ.",
-    skills: "Kỹ năng: Helpdesk, Quản lý & mua sắm thiết bị, Oracle/MySQL/SQL, Java/Spring Boot, C#/ASP.NET, REST API, Git, Postman.",
-    projects: "Dự án: (1) Hệ thống SMS Marketing (SMSMKT) tại Vivas; (2) Hệ thống nội bộ IT Ticket, Nghỉ phép/OT & Quản lý kho IT tại Everland.",
+    skills: "Kỹ năng: Helpdesk, Quản lý & mua sắm thiết bị, Oracle/MySQL/SQL, PHP, XAMPP, Java/Spring Boot, C#/ASP.NET, REST API, Git, Postman.",
+    projects: "Dự án: (1) Hệ thống SMS Marketing (SMSMKT) tại Vivas; cùng 3 hệ thống nội bộ tại Everland: (2) Hệ thống IT Ticket, (3) Hệ thống Nghỉ phép/OT, (4) Hệ thống Quản lý kho IT.",
     goal: "Mục tiêu: Nâng cao khả năng phân tích, giải quyết sự cố, chủ động trau dồi kiến thức để phát triển lên các vị trí cao hơn trong lĩnh vực hạ tầng và quản trị hệ thống.",
     contact: "Hà Nội | SĐT: 0862 592 507 | Email: phamtranthuan2003@gmail.com | GitHub: github.com/phamtranthuan2003"
   };
@@ -526,18 +526,44 @@ function initProjectModal() {
       ],
       tech: ["Java / Spring Boot", "Oracle / SQL", "REST API", "Git", "Postman"]
     },
-    "everland-suite": {
+    "it-ticket": {
       org: "Tập đoàn Everland • 09/2026 – Hiện tại",
-      title: "Hệ thống Nội bộ IT Ticket, Nghỉ phép/OT & Quản lý Kho IT",
+      title: "Hệ thống IT Ticket",
       summary:
-        "Bộ phần mềm nội bộ phục vụ phối hợp vận hành giữa phòng IT và phòng Hành chính Nhân sự (HCNS), được xây dựng và triển khai trực tiếp trong doanh nghiệp.",
+        "Hệ thống nội bộ phát triển bằng PHP và triển khai trên XAMPP, phục vụ tiếp nhận, phân loại và theo dõi xử lý yêu cầu/sự cố CNTT trong doanh nghiệp.",
       bullets: [
-        "Phối hợp chặt chẽ giữa phòng IT và HCNS để chuẩn hóa quy trình tiếp nhận sự cố IT Ticket, đăng ký nghỉ phép/OT và quản lý kho thiết bị IT.",
-        "Trực tiếp đảm nhiệm toàn bộ phần lập trình ứng dụng.",
-        "Tự thiết lập môi trường máy chủ, triển khai hệ thống đưa vào sử dụng thực tế.",
+        "Chuẩn hóa quy trình tiếp nhận yêu cầu hỗ trợ và xử lý sự cố IT nội bộ.",
+        "Trực tiếp đảm nhiệm toàn bộ phần lập trình ứng dụng bằng PHP.",
+        "Tự thiết lập môi trường máy chủ XAMPP, triển khai hệ thống đưa vào sử dụng thực tế.",
         "Thực hiện kiểm thử, tiếp nhận phản hồi người dùng nội bộ và sửa lỗi liên tục."
       ],
-      tech: ["C# / ASP.NET", "Java / Spring Boot", "SQL", "Thiết lập máy chủ", "Triển khai & Kiểm thử"]
+      tech: ["PHP", "XAMPP", "SQL", "Thiết lập máy chủ", "Triển khai & Kiểm thử"]
+    },
+    "leave-ot": {
+      org: "Tập đoàn Everland • 09/2026 – Hiện tại",
+      title: "Hệ thống Nghỉ phép / OT",
+      summary:
+        "Hệ thống nội bộ phát triển bằng PHP và triển khai trên XAMPP, phối hợp giữa phòng IT và HCNS phục vụ quy trình đăng ký, theo dõi nghỉ phép và làm thêm giờ (OT).",
+      bullets: [
+        "Phối hợp chặt chẽ giữa phòng IT và HCNS để chuẩn hóa quy trình đăng ký nghỉ phép và OT.",
+        "Trực tiếp đảm nhiệm toàn bộ phần lập trình ứng dụng bằng PHP.",
+        "Tự thiết lập môi trường máy chủ XAMPP, triển khai hệ thống đưa vào sử dụng thực tế.",
+        "Thực hiện kiểm thử, tiếp nhận phản hồi người dùng nội bộ và sửa lỗi liên tục."
+      ],
+      tech: ["PHP", "XAMPP", "SQL", "Thiết lập máy chủ", "Triển khai & Kiểm thử"]
+    },
+    "it-inventory": {
+      org: "Tập đoàn Everland • 09/2026 – Hiện tại",
+      title: "Hệ thống Quản lý Kho IT",
+      summary:
+        "Hệ thống nội bộ phát triển bằng PHP và triển khai trên XAMPP, phục vụ quản lý nhập kho, tồn kho, cấp phát, thu hồi và kiểm kê thiết bị CNTT trong doanh nghiệp.",
+      bullets: [
+        "Số hóa quy trình quản lý kho thiết bị IT: nhập kho, cấp phát, thu hồi và kiểm kê.",
+        "Trực tiếp đảm nhiệm toàn bộ phần lập trình ứng dụng bằng PHP.",
+        "Tự thiết lập môi trường máy chủ XAMPP, triển khai hệ thống đưa vào sử dụng thực tế.",
+        "Thực hiện kiểm thử, tiếp nhận phản hồi người dùng nội bộ và sửa lỗi liên tục."
+      ],
+      tech: ["PHP", "XAMPP", "SQL", "Thiết lập máy chủ", "Triển khai & Kiểm thử"]
     }
   };
 
